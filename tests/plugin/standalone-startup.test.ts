@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 
 import { startPackagedCliFixture } from "./packaged-cli-fixture.js";
 
+const COLD_POWERSHELL_CAPTURE_TIMEOUT_MS = 15_000;
+
 describe("packaged standalone startup", () => {
   it("opens the packaged standalone service with MCP disabled", async () => {
     const fixture = await startPackagedCliFixture("win32");
@@ -18,9 +20,32 @@ describe("packaged standalone startup", () => {
     }
   }, 60_000);
 
+  it.skipIf(process.platform !== "win32")("keeps a cold PowerShell child observable past the former eight-second budget", async () => {
+    const command = startCapturedPowerShell(
+      "--eval",
+      process.cwd(),
+      ["setTimeout(() => process.exit(0), 8500)"],
+      COLD_POWERSHELL_CAPTURE_TIMEOUT_MS,
+    );
+    try {
+      const result = await command.observation;
+
+      expect(result.timedOut, JSON.stringify(result)).toBe(false);
+      expect(result.exitCode, JSON.stringify(result)).toBe(0);
+      expect(result.stderr).toBe("");
+    } finally {
+      await command.closed;
+    }
+  }, 30_000);
+
   it.skipIf(process.platform !== "win32")("closes a cold PowerShell capture while the runtime stays healthy", async () => {
     const fixture = await startPackagedCliFixture("win32");
-    const command = startCapturedPowerShell(fixture.cliPath, fixture.dataRoot, ["open", "--json"], 8_000);
+    const command = startCapturedPowerShell(
+      fixture.cliPath,
+      fixture.dataRoot,
+      ["open", "--json"],
+      COLD_POWERSHELL_CAPTURE_TIMEOUT_MS,
+    );
     try {
       const result = await command.observation;
 

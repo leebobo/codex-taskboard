@@ -373,6 +373,15 @@ export function createPackagedCliFixtureLifecycle(
     }
   };
 
+  const waitForDescriptor = async () => {
+    const deadline = now() + shutdownTimeoutMs;
+    while (!retainedDescriptor) {
+      await captureDescriptor();
+      if (retainedDescriptor || now() >= deadline) return;
+      await sleep(Math.min(OBSERVATION_INTERVAL_MS, Math.max(1, deadline - now())));
+    }
+  };
+
   const waitForOwnedExit = async (descriptor: RuntimeDescriptor): Promise<OwnedRuntimeObservation> => {
     const deadline = now() + shutdownTimeoutMs;
     let lastObservation: OwnedRuntimeObservation = "unknown";
@@ -392,7 +401,7 @@ export function createPackagedCliFixtureLifecycle(
   };
 
   const closeOwnedFixture = async (): Promise<void> => {
-    await captureDescriptor();
+    await waitForDescriptor();
     const descriptor = retainedDescriptor;
     if (!descriptor) {
       throw cleanupError({
