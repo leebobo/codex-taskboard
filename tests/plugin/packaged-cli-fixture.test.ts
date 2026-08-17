@@ -124,10 +124,62 @@ describe("packaged CLI fixture lifecycle", () => {
     expect(removeTemporaryRoot).not.toHaveBeenCalled();
   });
 
-  it.each([
-    ["missing", null],
-    ["invalid", { ...descriptor(), instanceId: ["forged-instance"] } as unknown as RuntimeDescriptor],
-  ])("preserves the fixture when the owned descriptor is %s", async (_label, runtime) => {
+  it("waits for an owned runtime descriptor that appears after a cold open", async () => {
+    const temporaryRoot = await fixtureRoot();
+    const runtime = descriptor();
+    const removeTemporaryRoot = vi.fn(async () => undefined);
+    const readDescriptor = vi.fn(async () => readDescriptor.mock.calls.length >= 3 ? runtime : null);
+    let now = 0;
+    const sleep = vi.fn(async (milliseconds: number) => { now += milliseconds; });
+    const fixture = createPackagedCliFixtureLifecycle({
+      temporaryRoot,
+      extractionRoot: resolve(temporaryRoot, "extracted"),
+      dataRoot: resolve(temporaryRoot, "data"),
+      cliPath: resolve(temporaryRoot, "extracted", "cli.js"),
+      runCli: async () => ({ exitCode: 0, stdout: "stopped", stderr: "" }),
+      readDescriptor,
+      observeRuntime: async () => "exited",
+      removeTemporaryRoot,
+      now: () => now,
+      sleep,
+      shutdownTimeoutMs: 200,
+    });
+
+    await expect(fixture.close()).resolves.toBeUndefined();
+    expect(readDescriptor).toHaveBeenCalledTimes(3);
+    expect(sleep).toHaveBeenCalledTimes(2);
+    expect(removeTemporaryRoot).toHaveBeenCalledWith(temporaryRoot);
+  });
+
+  it("preserves the fixture after the descriptor polling deadline expires", async () => {
+    const temporaryRoot = await fixtureRoot();
+    const removeTemporaryRoot = vi.fn(async () => undefined);
+    const runCli = vi.fn(async (): Promise<PackagedCliResult> => ({ exitCode: 0, stdout: "", stderr: "" }));
+    const readDescriptor = vi.fn(async () => null);
+    let now = 0;
+    const sleep = vi.fn(async (milliseconds: number) => { now += milliseconds; });
+    const fixture = createPackagedCliFixtureLifecycle({
+      temporaryRoot,
+      extractionRoot: resolve(temporaryRoot, "extracted"),
+      dataRoot: resolve(temporaryRoot, "data"),
+      cliPath: resolve(temporaryRoot, "extracted", "cli.js"),
+      runCli,
+      readDescriptor,
+      observeRuntime: async () => "exited",
+      removeTemporaryRoot,
+      now: () => now,
+      sleep,
+      shutdownTimeoutMs: 100,
+    });
+
+    await expect(fixture.close()).rejects.toThrow(/descriptor.*preserved/i);
+    expect(readDescriptor).toHaveBeenCalledTimes(3);
+    expect(sleep).toHaveBeenCalledTimes(2);
+    expect(runCli).not.toHaveBeenCalled();
+    expect(removeTemporaryRoot).not.toHaveBeenCalled();
+  });
+
+  it("preserves the fixture when the owned descriptor is invalid", async () => {
     const temporaryRoot = await fixtureRoot();
     const removeTemporaryRoot = vi.fn(async () => undefined);
     const runCli = vi.fn(async (): Promise<PackagedCliResult> => ({ exitCode: 0, stdout: "", stderr: "" }));
@@ -137,9 +189,10 @@ describe("packaged CLI fixture lifecycle", () => {
       dataRoot: resolve(temporaryRoot, "data"),
       cliPath: resolve(temporaryRoot, "extracted", "cli.js"),
       runCli,
-      readDescriptor: async () => runtime,
+      readDescriptor: async () => ({ ...descriptor(), instanceId: ["forged-instance"] } as unknown as RuntimeDescriptor),
       observeRuntime: async () => "exited",
       removeTemporaryRoot,
+      shutdownTimeoutMs: 0,
     });
 
     await expect(fixture.close()).rejects.toThrow(/descriptor.*preserved/i);
