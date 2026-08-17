@@ -17,7 +17,9 @@ const INCLUDE = [
   "docs/setup-windows.md",
   "docs/setup-macos.md",
   "docs/troubleshooting.md",
+  "LICENSE",
   "README.md",
+  "README.en.md",
   "package.json"
 ];
 

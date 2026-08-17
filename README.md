@@ -7,7 +7,7 @@ Codex Taskboard 是一款面向 Codex Desktop 的离线看板工具，用于在�
 ## 项目状态
 
 > [!IMPORTANT]
-> 项目目前处于首次开源发布阶段，GitHub Releases 中暂时还没有可下载的安装包。普通用户之后可从 [Releases](https://github.com/leebobo/codex-taskboard/releases) 获取 Windows 或 macOS 压缩包；当前可先按照下方步骤从源码构建。
+> `v0.1.0` 是 Codex Taskboard 的首个开源版本。普通用户可从 [Releases](https://github.com/leebobo/codex-taskboard/releases/tag/v0.1.0) 下载 Windows 或 macOS 安装包，也可按下方步骤从源码构建。
 
 ## 主要功能
 
@@ -30,14 +30,14 @@ Codex Taskboard 是一款面向 Codex Desktop 的离线看板工具，用于在�
 
 ### 从 GitHub Releases 安装（推荐）
 
-首个 Release 发布后：
+安装 `v0.1.0`：
 
-1. 在 [Releases](https://github.com/leebobo/codex-taskboard/releases) 下载与系统对应的文件：Windows 使用 `codex-taskboard-win32-<version>.zip`，macOS 使用 `codex-taskboard-darwin-<version>.zip`。
+1. 在 [`v0.1.0` Release](https://github.com/leebobo/codex-taskboard/releases/tag/v0.1.0) 下载与系统对应的文件：Windows 使用 `codex-taskboard-win32-0.1.0.zip`，macOS 使用 `codex-taskboard-darwin-0.1.0.zip`。
 2. 解压文件，并保持压缩包内的 `codex-taskboard` 目录结构不变。
 3. 按照 OpenAI 官方的[本地插件安装说明](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)，将该目录加入个人 marketplace，并在 Plugins Directory 中安装。
 4. 重启 ChatGPT Desktop，然后创建一个新的 Codex 任务，让插件的 Skill 和 hook 生效。
 
-> 当前还没有可下载的 Release，请勿从非官方来源获取安装包。
+> 请只从本仓库的 GitHub Releases 下载安装包，并使用 Release Notes 中的 SHA-256 校验值核对文件。
 
 ### 从源码构建
 
@@ -123,4 +123,4 @@ npm run check:release
 
 ## 许可证
 
-插件清单声明使用 MIT 许可证。仓库正式发布前还需要补充根目录 `LICENSE` 许可证文本。
+本项目依据 [MIT License](LICENSE) 开源。

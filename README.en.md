@@ -7,7 +7,7 @@ Codex Taskboard is an offline Kanban workspace for Codex Desktop. It keeps local
 ## Project status
 
 > [!IMPORTANT]
-> The project is preparing its first open-source release, and GitHub Releases does not contain a downloadable package yet. Once published, regular users will be able to download a Windows or macOS archive from [Releases](https://github.com/leebobo/codex-taskboard/releases). For now, build the package from source using the steps below.
+> `v0.1.0` is the first open-source Codex Taskboard release. Regular users can download the Windows or macOS package from [Releases](https://github.com/leebobo/codex-taskboard/releases/tag/v0.1.0), or build it from source using the steps below.
 
 ## Highlights
 
@@ -30,14 +30,14 @@ Codex Taskboard is an offline Kanban workspace for Codex Desktop. It keeps local
 
 ### Install from GitHub Releases (recommended)
 
-After the first Release is published:
+To install `v0.1.0`:
 
-1. Open [Releases](https://github.com/leebobo/codex-taskboard/releases) and download the archive for your system: `codex-taskboard-win32-<version>.zip` for Windows or `codex-taskboard-darwin-<version>.zip` for macOS.
+1. Open the [`v0.1.0` Release](https://github.com/leebobo/codex-taskboard/releases/tag/v0.1.0) and download the archive for your system: `codex-taskboard-win32-0.1.0.zip` for Windows or `codex-taskboard-darwin-0.1.0.zip` for macOS.
 2. Extract the archive and keep the inner `codex-taskboard` directory intact.
 3. Follow OpenAI's official [local plugin installation guide](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually) to add that directory to a personal marketplace and install it from the Plugins Directory.
 4. Restart ChatGPT Desktop and create a new Codex task so the plugin's Skill and hook are loaded.
 
-> No downloadable Release exists yet. Do not obtain packages from unofficial sources.
+> Download packages only from this repository's GitHub Releases and compare them with the SHA-256 values in the release notes.
 
 ### Build from source
 
@@ -123,4 +123,4 @@ The release gate includes static checks, unit and integration tests, the product
 
 ## License
 
-The plugin manifest declares the MIT License. A root `LICENSE` file still needs to be added before the repository's formal release.
+This project is open source under the [MIT License](LICENSE).

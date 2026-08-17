@@ -58,6 +58,9 @@ describe("plugin release artifacts", () => {
     expect(entries).toContain("codex-taskboard/dist/ui/index.html");
     expect(entries).toContain("codex-taskboard/skills/manage-taskboard/SKILL.md");
     expect(entries).toContain("codex-taskboard/platform.json");
+    expect(entries).toContain("codex-taskboard/LICENSE");
+    expect(entries).toContain("codex-taskboard/README.md");
+    expect(entries).toContain("codex-taskboard/README.en.md");
     expect(entries.some((entry) =>
       entry.includes("node_modules/")
       || entry.includes("packages/")
