@@ -1,0 +1,17 @@
+{
+  "description": "Expose the current public Codex session ID and working directory to the Taskboard workflow.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/session-context.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Preparing Taskboard session context"
+          }
+        ]
+      }
+    ]
+  }
+}

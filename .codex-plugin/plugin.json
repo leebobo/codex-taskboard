@@ -1,0 +1,35 @@
+{
+  "name": "codex-taskboard",
+  "version": "0.1.0+codex.20260817002831",
+  "description": "Offline Kanban task management for Codex sessions and local projects.",
+  "author": {
+    "name": "Codex Taskboard"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "kanban",
+    "task-management",
+    "offline"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Taskboard",
+    "shortDescription": "Manage Codex work by project and task.",
+    "longDescription": "An offline Kanban board that links local projects, tasks, worktrees, and explicit Codex session progress.",
+    "developerName": "Codex Taskboard",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Open the standalone Codex Taskboard",
+      "Create a tracked task with the Taskboard CLI",
+      "Update the task linked to this session"
+    ],
+    "brandColor": "#0F766E"
+  }
+}

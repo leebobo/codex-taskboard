@@ -1,0 +1,62 @@
+{
+  "name": "codex-taskboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline task board for Codex sessions on Windows and macOS",
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "win32",
+    "darwin"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build-plugin.ts",
+    "build:mcp": "tsx scripts/build-mcp.ts",
+    "build:taskboard": "tsx scripts/build-taskboard.ts",
+    "build:ui": "vite build --config apps/taskboard-ui/vite.config.ts",
+    "check": "tsc --noEmit -p tsconfig.json && npm run check-plugin-manifest",
+    "check:performance": "tsx scripts/performance-check.ts",
+    "check:release": "tsx scripts/check-release.ts",
+    "check-plugin-manifest": "tsx scripts/check-plugin-manifest.ts",
+    "dev": "vite --config apps/taskboard-ui/vite.config.ts",
+    "diagnose": "node dist/mcp/diagnose.js",
+    "package:mac": "tsx scripts/package-plugin.ts darwin",
+    "package:win": "tsx scripts/package-plugin.ts win32",
+    "test": "vitest run",
+    "test:e2e": "tsx scripts/run-e2e.ts",
+    "test:installed": "tsx scripts/installed-smoke.ts",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.31.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.4",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^5.2.0",
+    "axe-core": "^4.13.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^30.0.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.6",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^3.2.0"
+  }
+}

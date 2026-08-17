@@ -1,0 +1,11 @@
+.superpowers/
+docs/superpowers/
+.worktrees/
+.npm-cache/
+node_modules/
+dist/
+coverage/
+test-results/
+artifacts/
+output/
+.playwright-cli/
