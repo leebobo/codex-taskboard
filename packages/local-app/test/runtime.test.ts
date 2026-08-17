@@ -1236,6 +1236,21 @@ describe("single-instance startup", () => {
     expect(spawnedAlive).toBe(false);
   });
 
+  it("gives a cold runtime twenty seconds to become ready by default", async () => {
+    let readinessDeadline: number | undefined;
+    const result = await startOrReuseServer(options({
+      now: () => 0,
+      readDescriptor: async () => null,
+      waitForReady: async (deadline) => {
+        readinessDeadline = deadline;
+        return runtimeDescriptor({ pid: 84, instanceId: "cold-runtime" });
+      },
+    }));
+
+    expect(result.status).toBe("started");
+    expect(readinessDeadline).toBe(20_000);
+  });
+
   it("aborts a hung pid probe at the shared startup deadline", async () => {
     let aborted = false;
     const descriptor = runtimeDescriptor();
